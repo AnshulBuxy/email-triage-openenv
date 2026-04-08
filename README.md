@@ -1,3 +1,12 @@
+---
+title: Email Triage Openenv
+emoji: 📧
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+pinned: false
+---
+
 # Email Triage OpenEnv 
 
 Real-world OpenEnv environment for RL and LLM agents that triage enterprise support email queues with deterministic grading, reward shaping, and deployment-ready infrastructure.
