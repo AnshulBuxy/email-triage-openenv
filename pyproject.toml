@@ -34,4 +34,4 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["email_triage_env", "email_triage_env.server"]
+packages = ["email_triage_env", "email_triage_env.server", "server"]
