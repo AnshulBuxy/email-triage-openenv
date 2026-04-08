@@ -7,9 +7,86 @@ sdk: docker
 pinned: false
 ---
 
-# Email Triage OpenEnv 
+# Email Triage OpenEnv 📬
 
-Real-world OpenEnv environment for RL and LLM agents that triage enterprise support email queues with deterministic grading, reward shaping, and deployment-ready infrastructure.
+Email Triage OpenEnv is a realistic simulation of an enterprise support email queue designed for benchmarking Reinforcement Learning (RL) and Large Language Model (LLM) agents. The environment emphasizes deterministic grading, reward shaping, and SLA compliance in a multi-step triage process.
+
+## 🎯 Motivation
+Processing high-volume support queues requires more than just simple classification. Agents must balance accuracy, urgency (SLA), and the need for clarification when information is missing. This environment provides a safe sandbox to train agents that can handle:
+- **Complex Routing**: Correctly identifying whether a ticket belongs to SRE, Finance, Engineering, or Compliance.
+- **Dynamic Prioritization**: Escalating critical incidents while managing low-priority feature requests.
+- **Ambiguity Management**: Recognizing when a ticket cannot be resolved without asking the user for more details.
+
+---
+
+## 🏗️ Environment Specification
+
+### 🛰️ Observation Space
+The observation is a structured object containing:
+- **`current_email`**: Details of the email currently being triaged (ID, Sender, Subject, Body).
+- **`inbox`**: A list of all pending emails in the current episode.
+- **`action_history`**: A trace of the last 10 actions taken (step, action type, reward).
+- **`policy_hints`**: Task-specific guidance (e.g., "Escalate billing disputes to Finance").
+- **`remaining_steps`**: The number of actions remaining before the episode terminates.
+
+### 🎮 Action Space
+Agents interact with the environment via the `EmailTriageAction` schema:
+- **`action_type`**: Either `triage` (resolve the ticket) or `ask_clarification` (request more info).
+- **`label`**: The classification of the issue (e.g., `bug`, `security_incident`).
+- **`team`**: The target routing department.
+- **`priority`**: The urgency level (`low`, `medium`, `high`, `critical`).
+- **`response_template`**: The drafted customer response.
+
+---
+
+## 📝 Task Descriptions
+
+Tasks are generated with varying complexity to test the agent's robustness.
+
+| Task ID | Difficulty | Emails | Max Steps | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| **Easy** | Easy | 3 | 12 | Straightforward routing for high-confidence tickets. |
+| **Medium** | Medium | 4 | 20 | SLA-aware prioritization across a mixed support queue. |
+| **Hard** | Hard | 5 | 28 | Ambiguous and policy-sensitive tickets requiring clarification. |
+
+---
+
+## 📈 Baseline Scores
+The environment has been benchmarked using a **Gemini 2.0 Flash Lite** LLM agent.
+
+| Metric | Score |
+| :--- | :--- |
+| **Mean Score** | **0.8331** |
+| Easy Score | 0.9167 |
+| Medium Score | 0.8125 |
+| Hard Score | 0.7700 |
+
+---
+
+## 🚀 Setup and Usage
+
+### Local Installation
+```bash
+# Clone the repository
+git clone https://huggingface.co/spaces/anshulbuxy/email-triage-openenv
+cd email-triage-openenv
+
+# Install dependencies
+pip install .
+```
+
+### Running the Server
+The environment is designed to be hosted as a Docker-ready FastAPI server:
+```bash
+# Start the server locally
+server
+```
+
+### Validation
+Run the OpenEnv validator to ensure your environment is compliant for submission:
+```bash
+openenv validate
+```
 
 ## Hackathon requirement coverage
 
