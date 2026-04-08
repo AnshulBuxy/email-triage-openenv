@@ -38,8 +38,9 @@ API_BASE_URL: str = os.getenv(
     "API_BASE_URL",
     "https://generativelanguage.googleapis.com/v1beta/openai/"
 )
-MODEL_NAME: str = os.getenv("MODEL_NAME", "gemini-2.5-flash-lite")
-API_KEY: str = os.getenv("GEMINI_API_KEY", os.getenv("HF_TOKEN", os.getenv("OPENAI_API_KEY", "")))
+MODEL_NAME: str = os.getenv("MODEL_NAME", "gemini-2.0-flash-lite")
+HF_TOKEN: str | None = os.getenv("HF_TOKEN")
+
 
 BENCHMARK: str = "email-triage"
 SEED: int = 7
@@ -336,14 +337,14 @@ def run_episode(task_id: str, client: OpenAI) -> None:
 
 
 def main() -> None:
-    if not API_KEY:
+    if not HF_TOKEN:
         print(
-            "[ERROR] Missing API key. Set HF_TOKEN or OPENAI_API_KEY environment variable.",
+            "[ERROR] Missing HF_TOKEN. Set the environment variable to your API key.",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    client = OpenAI(base_url=API_BASE_URL, api_key=API_KEY)
+    client = OpenAI(base_url=API_BASE_URL, api_key=HF_TOKEN)
 
     for task_id in TASKS_TO_RUN:
         run_episode(task_id=task_id, client=client)
