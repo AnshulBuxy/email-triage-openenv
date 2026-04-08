@@ -1,0 +1,17 @@
+name: email-triage-env
+version: "0.1.0"
+description: Real-world email triage environment with deterministic graders and reward shaping
+entrypoint: email_triage_env.server.app:app
+tags:
+  - openenv
+  - rl
+  - llm
+  - email-triage
+runtime:
+  host: 0.0.0.0
+  port: 7860
+  workers: 2
+env:
+  PORT: "7860"
+  WORKERS: "2"
+  MAX_CONCURRENT_ENVS: "100"

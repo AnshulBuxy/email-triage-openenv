@@ -1,0 +1,37 @@
+[project]
+name = "email-triage-openenv"
+version = "0.1.0"
+description = "OpenEnv email triage environment for RL and LLM agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "pydantic>=2.7.0",
+  "openenv-core @ git+https://github.com/meta-pytorch/OpenEnv.git"
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0"
+]
+llm = [
+  "openai>=2.30.0"
+]
+train = [
+  "datasets>=3.0.0",
+  "transformers>=4.48.0",
+  "trl>=0.13.0",
+  "accelerate>=1.2.0",
+  "bitsandbytes>=0.45.0"
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["email_triage_env", "email_triage_env.server"]

@@ -1,0 +1,17 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+openenv-core @ git+https://github.com/meta-pytorch/OpenEnv.git
+
+[dev]
+pytest>=8.0.0
+
+[llm]
+openai>=2.30.0
+
+[train]
+datasets>=3.0.0
+transformers>=4.48.0
+trl>=0.13.0
+accelerate>=1.2.0
+bitsandbytes>=0.45.0
